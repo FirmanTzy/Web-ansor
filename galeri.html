@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Galeri Ã¢â‚¬â€ GP Ansor Ranting Kunjorowesi</title><script>try{var ansorSavedTheme=localStorage.getItem("ansor-theme");document.documentElement.dataset.theme=ansorSavedTheme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){document.documentElement.dataset.theme="light"}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"><link rel="stylesheet" href="assets/style.css"></head>
+<body>
+<header><nav class="container nav"><a class="brand" href="index.html"><div class="brand-mark"><img src="assets/logo-ansor.png" alt="Logo Ansor Nahdlatul Ulama"></div><div>GP Ansor Ranting Kunjorowesi<span>Kecamatan Ngoro Ã‚Â· Mojokerto</span></div></a><button class="menu-btn" aria-label="Menu"><i class="fa-solid fa-bars"></i></button><div class="nav-links"><a href="index.html">Beranda</a><a href="profil.html">Profil</a><a href="kepengurusan.html">Kepengurusan</a><a href="berita.html">Berita</a><a href="kegiatan.html">Kegiatan</a><a class="active" href="galeri.html">Galeri</a><a href="kontak.html">Kontak</a></div></nav></header>
+<main><section class="page-head"><div class="container"><div class="breadcrumbs"><a href="index.html">Beranda</a> / Galeri</div><h1>Galeri Kegiatan</h1><p>Dokumentasi khidmah, pembinaan, kajian, dan bakti sosial.</p></div></section>
+<section class="inner-section"><div class="container"><div class="gallery-grid">
+<button class="gallery-item reveal"><img src="assets/gallery/kunjorowesi-1.jpeg" alt="Kegiatan GP Ansor Kunjorowesi"></button>
+<button class="gallery-item reveal"><img src="assets/gallery/kunjorowesi-2.jpeg" alt="Silaturahmi anggota GP Ansor Kunjorowesi"></button>
+<button class="gallery-item reveal"><img src="assets/gallery/kunjorowesi-3.jpeg" alt="Dokumentasi GP Ansor Kunjorowesi"></button>
+<button class="gallery-item reveal"><img src="assets/gallery/kunjorowesi-4.jpeg" alt="Rapat Kerja GP Ansor Kunjorowesi"></button>
+</div></div></section></main><div class="lightbox" id="lightbox" role="dialog" aria-modal="true"><button class="lightbox-close" aria-label="Tutup">&times;</button><img alt="Pratinjau galeri"></div>
+<footer><div class="container"><div class="copyright">© 2026 GP Ansor Ranting Kunjorowesi. <small>Logo Ansor: Syuhud Al Haqq / Wikimedia Commons (CC BY-SA 4.0).</small></div></div></footer>
+<script>
+  let content={galeri:[]};
+  try{content={...content,...JSON.parse(localStorage.getItem('ansor-html-content')||'{}')}}catch(error){}
+  if(Array.isArray(content.galeri)){
+    const before=content.galeri.length;
+    content.galeri=content.galeri.filter(item=>{
+      const caption=String(item.caption||'').trim();
+      return !/^Image\s+from\s+URL(?:\s*\d*)?$/i.test(caption);
+    });
+    if(content.galeri.length!==before){
+      localStorage.setItem('ansor-html-content',JSON.stringify(content));
+    }
+  }
+  if(Array.isArray(content.galeri)&&content.galeri.length){
+    const escape=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+    document.querySelector('.gallery-grid').insertAdjacentHTML('afterbegin',content.galeri.map(item=>`<button class="gallery-item reveal"><img src="${escape(item.image)}" alt="${escape(item.caption)}"></button>`).join(''));
+  }
+  document.querySelectorAll('.gallery-grid .gallery-item img').forEach(image=>{
+    if(/^Image\s+from\s+URL(?:\s*\d*)?$/i.test(String(image.alt||'').trim())){
+      image.closest('.gallery-item')?.remove();
+    }
+  });
+  window.addEventListener('storage',event=>{if(event.key==='ansor-html-content')location.reload()});
+</script>
+<script src="assets/site.js"></script></body></html>

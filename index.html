@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0D5C3A">
+  <title>GP Ansor Ranting Kunjorowesi</title>
+  <script>try{var ansorSavedTheme=localStorage.getItem('ansor-theme');document.documentElement.dataset.theme=ansorSavedTheme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header>
+    <nav class="container nav">
+      <a class="brand" href="index.html"><div class="brand-mark"><img src="assets/logo-ansor.png" alt="Logo Ansor Nahdlatul Ulama"></div><div>GP Ansor Ranting Kunjorowesi<span>Kecamatan Ngoro Ã‚Â· Mojokerto</span></div></a>
+      <button class="menu-btn" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+      <div class="nav-links">
+        <a href="index.html" class="active">Beranda</a><a href="profil.html">Profil</a><a href="kepengurusan.html">Kepengurusan</a><a href="berita.html">Berita</a><a href="kegiatan.html">Kegiatan</a><a href="galeri.html">Galeri</a><a href="kontak.html">Kontak</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="beranda">
+      <div class="container hero-inner">
+        <div class="hero-content reveal">
+          <span class="eyebrow">GP Ansor Ã‚Â· Ranting Kunjorowesi</span>
+          <h1>Beragama, <em>Berbangsa</em>, dan Berkhidmah</h1>
+          <p>Penggerak pemuda, penjaga tradisi, dan pengabdi masyarakat untuk Desa Kunjorowesi yang madani.</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#berita">Lihat Berita Terbaru <i class="fa-solid fa-arrow-right"></i></a>
+            <a class="btn btn-outline" href="#profil">Tentang Kami</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container programs">
+      <div class="program-grid">
+        <article class="program-card reveal"><div class="program-icon"><i class="fa-solid fa-users-rays"></i></div><h3>Rijalul Ansor</h3><p>Pembinaan kader dan penguatan solidaritas pemuda.</p></article>
+        <article class="program-card reveal"><div class="program-icon"><i class="fa-solid fa-shield-halved"></i></div><h3>Satkorkel Banser</h3><p>Siaga menjaga keamanan dan ketertiban masyarakat.</p></article>
+        <article class="program-card reveal"><div class="program-icon"><i class="fa-solid fa-book-open"></i></div><h3>Kajian Keagamaan</h3><p>Penguatan ilmu agama, akhlak, dan tradisi Ahlussunnah.</p></article>
+        <article class="program-card reveal"><div class="program-icon"><i class="fa-solid fa-hand-holding-heart"></i></div><h3>Bakti Sosial</h3><p>Khidmah nyata bagi warga dan masyarakat sekitar.</p></article>
+      </div>
+    </div>
+
+    <section class="section" id="berita">
+      <div class="container">
+        <div class="title-row reveal"><div><span class="eyebrow">Informasi Terkini</span><h2 class="section-title">Berita Terbaru</h2></div><a href="berita.html" style="color:var(--green);font-weight:800">Lihat semua <i class="fa-solid fa-arrow-right"></i></a></div>
+        <div class="news-grid" id="newsGrid">
+          <article class="news-card reveal" data-category="Kegiatan"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80" alt="Kegiatan pemuda"><div class="news-body"><div class="meta"><span class="tag">Kegiatan</span><span>18 Desember 2026</span></div><h3>GP Ansor Kunjorowesi Gelar Pengajian Akbar dan Bakti Warga</h3></div></article>
+          <article class="news-card reveal" data-category="Pengumuman"><img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=800&q=80" alt="Rapat organisasi"><div class="news-body"><div class="meta"><span class="tag">Pengumuman</span><span>12 Desember 2026</span></div><h3>Pendaftaran PKD dan Diklatsar Gelombang I Dibuka</h3></div></article>
+          <article class="news-card reveal" data-category="Khazanah Islam"><img src="https://images.unsplash.com/photo-1564399580075-5dfe19c205f3?auto=format&fit=crop&w=800&q=80" alt="Kajian Islam"><div class="news-body"><div class="meta"><span class="tag">Khazanah Islam</span><span>8 Desember 2026</span></div><h3>Rutinan Majelis Dzikir dan Shalawat Bulan Ini</h3></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="profil">
+      <div class="container profile-layout">
+        <div class="reveal"><img class="profile-image" src="assets/profil/profil-kunjurowesi.jpeg" alt="Pengurus GP Ansor Ranting Kunjorowesi"></div>
+        <div class="reveal">
+          <span class="eyebrow">Tentang Organisasi</span><h2 class="section-title">Profil Ranting Kunjorowesi</h2>
+          <p>Gerakan Pemuda Ansor Ranting Kunjorowesi merupakan wadah konsolidasi dan pengabdian pemuda Ansor di Desa Kunjorowesi, Kecamatan Ngoro, Kabupaten Mojokerto. Organisasi tumbuh melalui kebersamaan warga dan semangat khidmah kepada agama, bangsa, dan masyarakat.</p>
+          <ul class="check-list"><li><i class="fa-solid fa-circle-check"></i><span>Menjaga tradisi Islam Ahlussunnah wal Jamaah An-Nahdliyah.</span></li><li><i class="fa-solid fa-circle-check"></i><span>Membina kader muda yang berintegritas dan berdaya guna.</span></li></ul>
+          <div class="vision-mission"><div class="vm-card"><h3>Visi</h3><p>Mewujudkan pemuda Ansor yang berakhlaqul karimah, tangguh, dan berkontribusi bagi masyarakat.</p></div><div class="vm-card"><h3>Misi</h3><p>Pembinaan, pelayanan sosial, menjaga NKRI, serta penguatan ukhuwah warga dan Nahdliyin.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="galeri">
+      <div class="container">
+        <div class="title-row reveal"><div><span class="eyebrow">Dokumentasi</span><h2 class="section-title">Galeri Kegiatan</h2></div></div>
+        <div class="gallery-grid">
+          <button class="gallery-item reveal"><img src="assets/gallery/kunjorowesi-2.jpeg" alt="Dokumentasi GP Ansor Kunjorowesi"></button>
+          <button class="gallery-item reveal"><img src="assets/gallery/kunjorowesi-3.jpeg" alt="Silaturahmi GP Ansor Kunjorowesi"></button>
+          <button class="gallery-item reveal"><img src="assets/gallery/kunjorowesi-1.jpeg" alt="Kegiatan GP Ansor Kunjorowesi"></button>
+          <button class="gallery-item reveal"><img src="assets/gallery/kunjorowesi-4.jpeg" alt="Rapat Kerja GP Ansor Kunjorowesi"></button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid"><div><h3>GP Ansor Ranting Kunjorowesi</h3><p>Wadah pembinaan dan pengabdian pemuda Nahdlatul Ulama di Desa Kunjorowesi, Kecamatan Ngoro, Kabupaten Mojokerto.</p></div><div><h3>Tautan Cepat</h3><a href="#profil">Profil</a><a href="#kepengurusan">Kepengurusan</a><a href="#berita">Berita</a><a href="#kegiatan">Kegiatan</a><a href="dashboard.html">Dashboard Admin</a></div><div><h3>Kontak</h3><p>Desa Kunjorowesi<br>Kec. Ngoro, Mojokerto</p></div></div>
+      <div class="copyright">© 2026 GP Ansor Ranting Kunjorowesi. <small>Logo Ansor: Syuhud Al Haqq / Wikimedia Commons (CC BY-SA 4.0).</small> Seluruh hak dilindungi.</div>
+    </div>
+  </footer>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true"><button class="lightbox-close" aria-label="Tutup">&times;</button><img alt="Pratinjau galeri"></div>
+
+  <script src="assets/site.js"></script>
+</body>
+</html>

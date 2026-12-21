@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dashboard Backend - GP Ansor Ranting Kunjorowesi</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root{--green:#0d5c3a;--dark:#083b27;--cream:#f3f6f4;--line:#dfe7e2}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--cream);font-family:Arial,sans-serif;color:#1d2a24}
+    .layout{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+    aside{background:var(--dark);color:white;padding:26px 18px}
+    .brand{display:flex;align-items:center;gap:10px;margin-bottom:28px}
+    .brand img{width:42px;height:42px;object-fit:contain}
+    .brand span{font-weight:bold;line-height:1.2}
+    aside h2{color:white;font-size:1.1rem;margin:0 0 14px}
+    nav{display:grid;gap:7px}
+    nav a{display:flex;align-items:center;gap:11px;color:#dce8e1;text-decoration:none;padding:12px;border-radius:8px}
+    nav a.active,nav a:hover{background:rgba(255,255,255,.12);color:white}
+    main{padding:32px}
+    .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+    h1{color:var(--dark);margin:0 0 5px}
+    .subtitle{color:#66736d}
+    .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+    .card{background:white;border:1px solid var(--line);border-radius:14px;padding:22px;text-decoration:none;color:inherit;box-shadow:0 12px 35px rgba(8,59,39,.08);transition:.2s}
+    .card:hover{transform:translateY(-4px);box-shadow:0 18px 45px rgba(8,59,39,.14)}
+    .card-icon{width:48px;height:48px;border-radius:12px;background:#eaf4ef;color:var(--green);display:grid;place-items:center;font-size:1.2rem;margin-bottom:18px}
+    .card strong{display:block;font-size:2.1rem;color:var(--green);margin:7px 0}
+    .card h2{font-size:1.05rem;margin:0}
+    .card p{color:#66736d;font-size:.86rem}
+    .actions{display:flex;gap:10px}
+    .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;border:0;border-radius:8px;padding:10px 14px;background:var(--green);color:white;font-weight:bold}
+    .btn-light{background:white;color:var(--dark);border:1px solid var(--line)}
+    @media(max-width:850px){.layout{grid-template-columns:1fr}aside{padding:16px}.brand,aside h2{display:none}nav{grid-template-columns:repeat(4,1fr)}nav a{justify-content:center}.cards{grid-template-columns:1fr 1fr}.topbar{align-items:flex-start;gap:15px}}
+    @media(max-width:560px){main{padding:20px}.cards{grid-template-columns:1fr}.topbar{flex-direction:column}nav{grid-template-columns:repeat(2,1fr)}nav a span{display:none}}
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside>
+      <div class="brand"><img src="../assets/logo-ansor.png" alt="Logo Ansor"><span>GP Ansor<br>Kunjorowesi</span></div>
+      <h2>Menu Backend</h2>
+      <nav>
+        <a class="active" href="dashboard.html"><i class="fa-solid fa-chart-pie"></i><span>Dashboard</span></a>
+        <a href="berita.html"><i class="fa-solid fa-newspaper"></i><span>Berita</span></a>
+        <a href="kegiatan.html"><i class="fa-solid fa-calendar-days"></i><span>Kegiatan</span></a>
+        <a href="galeri.html"><i class="fa-solid fa-images"></i><span>Galeri</span></a>
+      </nav>
+    </aside>
+    <main>
+      <div class="topbar">
+        <div><h1>Dashboard Backend</h1><div class="subtitle">Kelola konten website GP Ansor Ranting Kunjorowesi</div></div>
+        <div class="actions">
+          <a class="btn btn-light" href="../index.html"><i class="fa-solid fa-house"></i> Website</a>
+          <a class="btn" href="berita.html"><i class="fa-solid fa-plus"></i> Kelola Konten</a>
+        </div>
+      </div>
+      <section class="cards">
+        <a class="card" href="berita.html">
+          <div class="card-icon"><i class="fa-solid fa-newspaper"></i></div>
+          <h2>Berita</h2><strong id="count-berita">-</strong><p>Kelola berita dan artikel beserta gambar unggahan.</p>
+        </a>
+        <a class="card" href="kegiatan.html">
+          <div class="card-icon"><i class="fa-solid fa-calendar-days"></i></div>
+          <h2>Kegiatan</h2><strong id="count-kegiatan">-</strong><p>Kelola agenda, tanggal, waktu, dan lokasi kegiatan.</p>
+        </a>
+        <a class="card" href="galeri.html">
+          <div class="card-icon"><i class="fa-solid fa-images"></i></div>
+          <h2>Galeri</h2><strong id="count-galeri">-</strong><p>Kelola dokumentasi foto kegiatan organisasi.</p>
+        </a>
+      </section>
+    </main>
+  </div>
+  <script>
+    const key='ansor-html-content';
+    let content={berita:[],kegiatan:[],galeri:[]};
+    try{content={...content,...JSON.parse(localStorage.getItem(key)||'{}')}}catch(error){}
+    ['berita','kegiatan','galeri'].forEach(section=>{
+      document.querySelector('#count-'+section).textContent=Array.isArray(content[section])?content[section].length:'0';
+    });
+  </script>
+</body>
+</html>

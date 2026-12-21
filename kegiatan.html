@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kegiatan Ã¢â‚¬â€ GP Ansor Ranting Kunjorowesi</title><script>try{var ansorSavedTheme=localStorage.getItem("ansor-theme");document.documentElement.dataset.theme=ansorSavedTheme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){document.documentElement.dataset.theme="light"}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:w@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"><link rel="stylesheet" href="assets/style.css"></head>
+<body>
+<header><nav class="container nav"><a class="brand" href="index.html"><div class="brand-mark"><img src="assets/logo-ansor.png" alt="Logo Ansor Nahdlatul Ulama"></div><div>GP Ansor Ranting Kunjorowesi<span>Kecamatan Ngoro Ã‚Â· Mojokerto</span></div></a><button class="menu-btn" aria-label="Menu"><i class="fa-solid fa-bars"></i></button><div class="nav-links"><a href="index.html">Beranda</a><a href="profil.html">Profil</a><a href="kepengurusan.html">Kepengurusan</a><a href="berita.html">Berita</a><a class="active" href="kegiatan.html">Kegiatan</a><a href="galeri.html">Galeri</a><a href="kontak.html">Kontak</a></div></nav></header>
+<main><section class="page-head"><div class="container"><div class="breadcrumbs"><a href="index.html">Beranda</a> / Kegiatan</div><h1>Agenda Kegiatan</h1><p>Jadwal kegiatan rutin dan terdekat GP Ansor Ranting Kunjorowesi.</p></div></section>
+<section class="inner-section"><div class="container agenda-layout"><div class="agenda-feature reveal"><span>KEGIATAN UTAMA</span><div class="date">27</div><h3>Pengajian Rutin Ranting</h3><p>Minggu, 27 Desember 2026 Ã‚Â· 19.30 WIB</p><p><i class="fa-solid fa-location-dot"></i> Balai Desa Kunjorowesi</p></div><div class="agenda-list">
+<article class="agenda-item reveal"><div class="agenda-date"><strong>29</strong><span>Des</span></div><div><h3>Rapat Koordinasi Pengurus</h3><p>Ruang sekretariat Ã‚Â· 20.00 WIB</p></div><span class="tag">Rapat</span></article>
+<article class="agenda-item reveal"><div class="agenda-date"><strong>03</strong><span>Jan</span></div><div><h3>Majelis Dzikir dan Shalawat</h3><p>Masjid Desa Ã‚Â· 19.15 WIB</p></div><span class="tag">Kajian</span></article>
+<article class="agenda-item reveal"><div class="agenda-date"><strong>10</strong><span>Jan</span></div><div><h3>Bakti Sosial Warga</h3><p>Area Balai Desa Ã‚Â· 07.00 WIB</p></div><span class="tag">Sosial</span></article>
+</div></div></section></main><footer><div class="container"><div class="copyright">© 2026 GP Ansor Ranting Kunjorowesi. <small>Logo Ansor: Syuhud Al Haqq / Wikimedia Commons (CC BY-SA 4.0).</small></div></div></footer>
+<script>
+  let content={kegiatan:[]};
+  try{content={...content,...JSON.parse(localStorage.getItem('ansor-html-content')||'{}')}}catch(error){}
+  if(Array.isArray(content.kegiatan)&&content.kegiatan.length){
+    const escape=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+    const list=document.querySelector('.agenda-list');
+    list.insertAdjacentHTML('afterbegin',content.kegiatan.map(item=>{
+      const date=new Date(item.date+'T12:00:00');
+      const day=Number.isNaNaN(date.getTime())?'':String(date.getDate()).padStart(2,'0');
+      const month=Number.isNaNaN(date.getTime())?'':date.toLocaleDateString('id-ID',{month:'short'});
+      return `<article class="agenda-item reveal"><div class="agenda-date"><strong>${escape(day)}</strong><span>${escape(month)}</span></div><div><h3>${escape(item.title)}</h3><p>${escape(item.location||'Lokasi belum ditentukan')} · ${escape(item.time||'Waktu belum ditentukan')}</p></div><span class="tag">Agenda</span></article>`;
+    }).join(''));
+  }
+  window.addEventListener('storage',event=>{if(event.key==='ansor-html-content')location.reload()});
+</script>
+<script src="assets/site.js"></script></body></html>

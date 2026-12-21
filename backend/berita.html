@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kelola Berita - Admin Ansor</title><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"><link rel="stylesheet" href="admin-common.css"></head>
+<body>
+<div class="layout">
+  <aside class="sidebar"><h2>Admin Ansor</h2><a href="dashboard.html"><i class="fa-solid fa-chart-pie"></i> Dashboard</a><a class="active" href="berita.html"><i class="fa-solid fa-newspaper"></i> Berita</a><a href="kegiatan.html"><i class="fa-solid fa-calendar-days"></i> Kegiatan</a><a href="galeri.html"><i class="fa-solid fa-images"></i> Galeri</a></aside>
+  <main>
+    <div class="topbar"><div><h1>Kelola Berita</h1><small>Tambah dan hapus berita</small></div><a class="btn btn-light" href="../index.html">Lihat Website</a></div>
+    <section class="panel"><h2>Tambah Berita</h2>
+      <form id="news-form"><div class="grid">
+        <label class="field">Judul<input name="title" required></label>
+        <label class="field">Kategori<select name="category"><option>Kegiatan</option><option>Pengumuman</option><option>Opini</option><option>Khazanah Islam</option></select></label>
+        <label class="field">Tanggal<input type="date" name="date" required></label>
+        <label class="field">Gambar<input type="file" name="image" accept="image/jpeg,image/png,image/webp" required></label>
+        <label class="field full">Ringkasan<textarea name="summary" required></textarea></label>
+        <label class="field full">Isi Berita<textarea name="body"></textarea></label>
+      </div><p><button class="btn" type="submit">Publikasikan Berita</button></p></form>
+    </section>
+    <section class="panel"><h2>Daftar Berita</h2><div class="items" id="news-list"></div></section>
+  </main>
+</div>
+<script src="admin-store.js"></script>
+<script>
+  let content=loadContent();
+  function render(){document.querySelector('#news-list').innerHTML=content.berita.map(item=>`<article class="item">${item.image?`<img src="${item.image}" alt="">`:''}<div class="item-body"><h3>${esc(item.title)}</h3><p>${esc(item.summary||item.date||'')}</p></div><button class="delete" data-id="${item.id}">Hapus</button></article>`).join('')}
+  document.querySelector('#news-form').addEventListener('submit',async e=>{
+    e.preventDefault();const d=new FormData(e.target),file=d.get('image');
+    if(!file||!file.size)return alert('Pilih gambar.');
+    try{const image=await fileData(file);content.berita.unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2),image,title:d.get('title'),category:d.get('category'),date:d.get('date'),summary:d.get('summary'),body:d.get('body')});saveContent(content);e.target.reset();render()}catch(error){alert(error.message)}
+  });
+  document.addEventListener('click',e=>{const b=e.target.closest('.delete');if(!b)return;if(confirm('Hapus berita ini?')){content.berita=content.berita.filter(i=>i.id!==b.dataset.id);saveContent(content);render()}});
+  render();
+</script>
+</body></html>

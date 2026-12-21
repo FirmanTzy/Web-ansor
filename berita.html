@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Berita Ã¢â‚¬â€ GP Ansor Ranting Kunjorowesi</title><script>try{var ansorSavedTheme=localStorage.getItem("ansor-theme");document.documentElement.dataset.theme=ansorSavedTheme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){document.documentElement.dataset.theme="light"}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"><link rel="stylesheet" href="assets/style.css"></head>
+<body>
+<header><nav class="container nav"><a class="brand" href="index.html"><div class="brand-mark"><img src="assets/logo-ansor.png" alt="Logo Ansor Nahdlatul Ulama"></div><div>GP Ansor Ranting Kunjorowesi<span>Kecamatan Ngoro Ã‚Â· Mojokerto</span></div></a><button class="menu-btn" aria-label="Menu"><i class="fa-solid fa-bars"></i></button><div class="nav-links"><a href="index.html">Beranda</a><a href="profil.html">Profil</a><a href="kepengurusan.html">Kepengurusan</a><a class="active" href="berita.html">Berita</a><a href="kegiatan.html">Kegiatan</a><a href="galeri.html">Galeri</a><a href="kontak.html">Kontak</a></div></nav></header>
+<main><section class="page-head"><div class="container"><div class="breadcrumbs"><a href="index.html">Beranda</a> / Berita</div><h1>Berita & Artikel</h1><p>Informasi kegiatan, pengumuman, opini, dan khazanah Islam.</p></div></section>
+<section class="inner-section"><div class="container"><div class="news-toolbar"><div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input id="searchNews" placeholder="Cari berita atau artikel..."></div><select id="categoryNews" style="padding:12px;border:1px solid #dbe3df;border-radius:8px"><option value="all">Semua kategori</option><option>Kegiatan</option><option>Pengumuman</option><option>Opini</option><option>Khazanah Islam</option></select></div>
+<div class="archive-grid" id="archiveGrid">
+  <a class="archive-card" href="berita-detail.html" data-title="pengajian akbar bakti warga" data-category="Kegiatan"><span class="tag">Kegiatan</span><h3>GP Ansor Gelar Pengajian Akbar dan Bakti Warga</h3><p>Kegiatan mempererat ukhuwah dan menghadirkan manfaat bagi warga.</p></a>
+  <a class="archive-card" href="berita-detail.html" data-title="pkd diklatsar pendaftaran" data-category="Pengumuman"><span class="tag">Pengumuman</span><h3>Pendaftaran PKD dan Diklatsar Dibuka</h3><p>Calon anggota dapat mendaftar melalui sekretariat atau formulir daring.</p></a>
+  <a class="archive-card" href="berita-detail.html" data-title="ukhuwah nahdliyyah opini" data-category="Opini"><span class="tag">Opini</span><h3>Memaknai Ukhuwah Nahdliyyah di Tengah Warga</h3><p>Refleksi tentang menjaga persaudaraan dan kerukunan.</p></a>
+  <a class="archive-card" href="berita-detail.html" data-title="adab hijriah khazanah" data-category="Khazanah Islam"><span class="tag">Khazanah Islam</span><h3>Adab Menyambut Bulan-bulan Hijriah</h3><p>Panduan sederhana menghidupkan suasana spiritual.</p></a>
+</div></div></section></main>
+<footer><div class="container"><div class="copyright">© 2026 GP Ansor Ranting Kunjorowesi. <small>Logo Ansor: Syuhud Al Haqq / Wikimedia Commons (CC BY-SA 4.0).</small></div></div></footer>
+<script>
+  let content={berita:[]};
+  try{content={...content,...JSON.parse(localStorage.getItem('ansor-html-content')||'{}')}}catch(error){}
+  if(Array.isArray(content.berita)&&content.berita.length){
+    const escape=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+    const grid=document.querySelector('#archiveGrid');
+    grid.insertAdjacentHTML('afterbegin',content.berita.map(item=>`<a class="archive-card" href="berita-detail.html" data-title="${escape(String(item.title||'').toLowerCase())}" data-category="${escape(item.category||'')}">${item.image?`<img src="${escape(item.image)}" alt="" style="width:100%;height:170px;object-fit:cover;border-radius:8px;margin-bottom:12px">`:''}<span class="tag">${escape(item.category||'')}</span><h3>${escape(item.title)}</h3><p>${escape(item.summary)}</p></a>`).join(''));
+  }
+  window.addEventListener('storage',event=>{if(event.key==='ansor-html-content')location.reload()});
+</script>
+<script src="assets/site.js"></script></body></html>
